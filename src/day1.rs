@@ -1,4 +1,4 @@
-use std::collections::{HashMap, hash_map};
+use std::collections::HashMap;
 
 #[aoc_generator(day1)]
 pub fn input_generator(input: &str) -> Vec<i32> {
@@ -32,7 +32,7 @@ pub fn solve_part2(input: &[i32]) -> i32 {
 
     let mut sorted: Vec<_> = map.into_iter().collect();
 
-    sorted.sort_unstable_by(|a, b| a.1.cmp(&b.1));
+    sorted.sort_unstable_by_key(|a| a.1);
 
     sorted.into_iter().take(3).map(|(n, _)| n).product()
 }

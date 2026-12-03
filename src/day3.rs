@@ -1,6 +1,6 @@
 use std::collections::{HashMap, HashSet};
 
-use itertools::{Itertools, iproduct};
+use itertools::Itertools;
 
 type point = (i32, i32);
 
@@ -75,13 +75,10 @@ pub fn solve_part2(input: &[Vec<String>]) -> usize {
 
             let dx = t2x - t1x;
 
-            let b1 = t1y + dy;
-            let b2 = t1y + dx;
+            let t3 = (t1y - dx, t1x + dy);
+            let t4 = (t2y - dx, t2x + dy);
 
-            let p3 = (t1y - dx, t1x + dy);
-            let p4 = (t2y - dx, t2x + dy);
-
-            trees.contains(&p3) && trees.contains(&p4)
+            trees.contains(&t3) && trees.contains(&t4)
         })
         .count()
         / 4

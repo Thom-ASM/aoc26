@@ -40,6 +40,7 @@ pub fn solve_part2(input: &[String]) -> i32 {
     let mut sorted = input.to_vec();
     sorted.sort_by_key(|s| "rvbgyo".find(s.as_str()).unwrap());
     solve_part1(&sorted)
+
 }
 
 //I did not write this code, I just copied it so

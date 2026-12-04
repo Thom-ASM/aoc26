@@ -83,3 +83,52 @@ pub fn solve_part2(input: &[Vec<String>]) -> usize {
         .count()
         / 4
 }
+
+#[aoc(day3, part2, smart)]
+pub fn solve_part2smart(input: &[Vec<String>]) -> usize {
+    let height = input.len();
+    if height == 0 {
+        return 0;
+    }
+    let width = input[0].len();
+
+    // 1. Flat 1D grid for O(1) non-hashing lookups + contiguous Vec of coordinates
+    let mut grid = vec![false; height * width];
+    let mut trees: Vec<(i32, i32)> = Vec::new();
+
+    for (y, row) in input.iter().enumerate() {
+        for (x, val) in row.iter().enumerate() {
+            if val == "#" {
+                grid[y * width + x] = true;
+                trees.push((y as i32, x as i32));
+            }
+        }
+    }
+
+    let w = width as i32;
+    let h = height as i32;
+    let is_tree = |y: i32, x: i32| -> bool {
+        y >= 0 && y < h && x >= 0 && x < w && grid[(y as usize) * width + (x as usize)]
+    };
+
+    // 2. Check only unique unordered pairs (i < j), cutting iterations in half
+    let mut double_count = 0;
+    for (i, &(y1, x1)) in trees.iter().enumerate() {
+        for &(y2, x2) in &trees[i + 1..] {
+            let dy = y2 - y1;
+            let dx = x2 - x1;
+
+            // Check +90° rotation
+            if is_tree(y1 - dx, x1 + dy) && is_tree(y2 - dx, x2 + dy) {
+                double_count += 1;
+            }
+            // Check -90° rotation
+            if is_tree(y1 + dx, x1 - dy) && is_tree(y2 + dx, x2 - dy) {
+                double_count += 1;
+            }
+        }
+    }
+
+    // Each square has 2 pairs of opposite sides, so divide by 2
+    double_count / 2
+}

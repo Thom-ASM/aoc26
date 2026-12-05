@@ -1,7 +1,6 @@
 use std::collections::{HashSet, VecDeque};
 
 use itertools::{Itertools, repeat_n};
-// Generates all permutations WITH replacement for lengths 1, 2, and 3
 #[aoc_generator(day5)]
 pub fn input_generator(input: &str) -> Vec<String> {
     input
